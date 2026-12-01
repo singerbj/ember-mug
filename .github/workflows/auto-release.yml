@@ -11,7 +11,7 @@ on:
 
 jobs:
   calculate-version:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     # Skip if this is a release commit (to avoid infinite loops)
     if: "!startsWith(github.event.head_commit.message, 'chore: release v')"
     outputs:
@@ -40,7 +40,7 @@ jobs:
 
   release:
     needs: calculate-version
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     name: "Release v${{ needs.calculate-version.outputs.new_version }}"
 
     permissions:
